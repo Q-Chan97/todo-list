@@ -26,3 +26,17 @@ export function createTasks(title, description, dueDate, priority, projectId) {
     localStorage.setItem("tasks", JSON.stringify(taskArray))
     return task;
 }
+
+export function deleteTask(item) {
+    const taskUI = item.closest(".task-container");
+    const taskID = Number(taskUI.dataset.id)
+
+    removeTaskUI(taskID);
+}
+
+function removeTaskUI(taskID) { // Removes task UI from screen
+    const taskUI = document.querySelector(`.task-container[data-id="${taskID}"]`); // Finds matching taskUI by ID
+    if (taskUI) {
+        taskUI.remove();
+    }
+}
