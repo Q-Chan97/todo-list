@@ -28,9 +28,14 @@ export function showTask(task) {
     taskDescription.textContent = task.description;
     taskNotes.textContent = task.notes;
 
+    const deleteButton = document.createElement("button");
+    deleteButton.classList.add("todo-delete-button");
+    deleteButton.setAttribute("data-id", task.id);
+
     wrapper.appendChild(taskContainer);
     taskContainer.appendChild(taskInfo);
     taskInfo.append(taskTitle, taskDueDate, taskPriority, taskDescription, taskNotes);
+    taskContainer.appendChild(deleteButton);
 }
 
 export function showProject(project) {
