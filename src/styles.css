@@ -109,6 +109,14 @@ button.proj-delete-button {
     width: 24px;
 }
 
+button.todo-delete-button {
+    background: url(./assets/images/delete_30dp_D16D6A_FILL0_wght400_GRAD0_opsz24.svg);
+    background-repeat: no-repeat;
+    border: none;
+    height: 36px;
+    width: 24px;
+}
+
 #todo-button {
     border: 1px solid rgb(255, 250, 241);
     color: rgb(255, 250, 241);
