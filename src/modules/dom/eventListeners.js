@@ -1,7 +1,7 @@
 // Event Listeners Module
 
 import { createProject, deleteProject, setActiveProject, getActiveProject, removeActiveProject } from "../app/projects";
-import { createTasks } from "../app/tasks";
+import { createTasks, deleteTask } from "../app/tasks";
 import { renderSidebarProjects, renderProjectSelect, renderProjectOnScreen } from "./projectRender";
 
 // Project Interactive Elements //
@@ -150,5 +150,14 @@ export function deleteProjectEvent() {
        if (activeProject && activeProject === deletedId) {
         removeActiveProject();
        }
+    })
+}
+
+export function deleteTaskEvent() {
+    const projectDiv = document.getElementById("project-div");
+
+    projectDiv.addEventListener("click", (e) => {
+        const deleteButton = e.target.closest(".todo-delete-button");
+        deleteTask(deleteButton);
     })
 }
