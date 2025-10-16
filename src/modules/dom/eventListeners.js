@@ -158,6 +158,8 @@ export function deleteTaskEvent() {
 
     projectDiv.addEventListener("click", (e) => {
         const deleteButton = e.target.closest(".todo-delete-button");
+        if (!deleteButton) return;
+        
         deleteTask(deleteButton);
     })
 }
