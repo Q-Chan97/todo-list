@@ -132,7 +132,9 @@ button.todo-delete-button {
 .task-wrapper {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 10px;
+    padding: 10px;
 }
 
 .project-name {
@@ -164,6 +166,10 @@ button.todo-delete-button {
     font-weight: 500;
 }
 
+.task-description {
+    grid-column: 1 / 6;
+}
+
 .task-priority {
     display: flex;
     justify-content: center;
@@ -180,10 +186,6 @@ button.todo-delete-button {
 
 .low {
     background-color: rgb(99, 184, 99);
-}
-
-.task-notes {
-    grid-column: 1 / 2;
 }
 
 /* Project Modal */
