@@ -32,6 +32,8 @@ export function showTask(task) {
     deleteButton.classList.add("todo-delete-button");
     deleteButton.setAttribute("data-id", task.id);
 
+    stylePriority(taskPriority, taskContainer);
+
     wrapper.appendChild(taskContainer);
     taskContainer.appendChild(taskInfo);
     taskInfo.append(taskTitle, taskDueDate, taskPriority, taskDescription, taskNotes);
@@ -48,4 +50,20 @@ export function showProject(project) {
 
 
     project.items.forEach((task) => showTask(task)); 
+}
+
+function stylePriority(taskPriority, taskEl) {
+    if (taskEl) {
+        switch (taskPriority.textContent) {
+            case("Low"):
+                taskPriority.classList.add("low");
+                break;
+            case("Medium"):
+                taskPriority.classList.add("medium");
+                break;
+            case("High"):
+                taskPriority.classList.add("high");
+                break;
+        }
+    }
 }
